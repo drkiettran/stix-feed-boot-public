@@ -1,7 +1,7 @@
 # stix-feed-boot
 
 Spring Boot 3.3 reference implementation of the STIX 2.1 Indicator Feed Processor.
-Same API contract as [stix-feed-raw](https://github.com/drkiettran/stix-feed-raw)
+Same API contract as [stix-feed-raw-public](https://github.com/drkiettran/stix-feed-raw-public)
 — intended to sit alongside it for direct comparison.
 
 ## What's in here
@@ -89,9 +89,9 @@ xdg-open target/site/jacoco/index.html
 - OpenAPI JSON: http://localhost:8080/v3/api-docs
 - OpenAPI YAML: http://localhost:8080/v3/api-docs.yaml
 
-## Comparison with stix-feed-raw
+## Comparison with stix-feed-raw-public
 
-| Concern              | stix-feed-raw       | stix-feed-boot                   | Notes                                              |
+| Concern              | stix-feed-raw-public       | stix-feed-boot-public                   | Notes                                              |
 | -------------------- | ------------------- | -------------------------------- | -------------------------------------------------- |
 | HTTP routing         | hand-rolled `Router`| `@RestController`                | annotation discovery vs explicit registration      |
 | Validation           | `IndicatorValidator`| `@Valid` + `@ValidIndicator`     | declarative vs imperative                          |
