@@ -1,4 +1,4 @@
-# stix-feed-boot
+# stix-feed-boot-public
 
 Spring Boot 3.3 reference implementation of the STIX 2.1 Indicator Feed Processor.
 Same API contract as [stix-feed-raw-public](https://github.com/drkiettran/stix-feed-raw-public)
@@ -48,7 +48,7 @@ docker compose up -d kafka       # bring up just Kafka
 mvn package
 JWT_SECRET="this-is-a-32-byte-secret-for-dev!" \
   KAFKA_BOOTSTRAP_SERVERS="localhost:9094" \
-  java -jar target/stix-feed-boot-1.0.0.jar
+  java -jar target/stix-feed-boot-public-1.0.0.jar
 ```
 
 ### Smoke test
@@ -70,7 +70,7 @@ xdg-open target/site/jacoco/index.html
 | ------------------------- | -------- | -------------------- |
 | `JWT_SECRET`              | yes      | —                    |
 | `JWT_TTL_SECONDS`         | no       | `3600`               |
-| `JWT_ISSUER`              | no       | `stix-feed-boot`     |
+| `JWT_ISSUER`              | no       | `stix-feed-boot-public`     |
 | `SERVER_PORT`             | no       | `8080`               |
 | `KAFKA_BOOTSTRAP_SERVERS` | no       | `localhost:9092`     |
 | `KAFKA_TOPIC`             | no       | `stix.indicators.v1` |
