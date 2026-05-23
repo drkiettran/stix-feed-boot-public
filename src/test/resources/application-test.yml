@@ -1,0 +1,11 @@
+stix-feed:
+  jwt:
+    secret: integration-test-secret-32-bytes-min!
+    ttl-seconds: 600
+    issuer: stix-feed-test
+  kafka:
+    topic: test-stix.indicators
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092

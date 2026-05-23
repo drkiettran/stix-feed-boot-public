@@ -1,0 +1,76 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: stix-feed-boot
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+    deserialization:
+      fail-on-unknown-properties: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 10000
+        spring:
+          application:
+            name: stix-feed-boot
+          jackson:
+            serialization:
+              write-dates-as-timestamps: false
+            default-property-inclusion: non_null
+            deserialization:
+              fail-on-unknown-properties: false
+          kafka:
+            bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+            producer:
+              key-serializer: org.apache.kafka.common.serialization.StringSerializer
+              value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+              acks: all
+              properties:
+                enable.idempotence: true
+                max.in.flight.requests.per.connection: 5
+                request.timeout.ms: 5000
+                delivery.timeout.ms: 10000
+
+        management:
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs            # default; we expose /openapi.yaml as alias via OpenApiConfig
+  swagger-ui:
+    path: /docs                   # mirror raw's path
+    disable-swagger-default-url: true
+
+stix-feed:
+  jwt:
+    secret: ${JWT_SECRET}          # required, no default
+    ttl-seconds: ${JWT_TTL_SECONDS:3600}
+    issuer: ${JWT_ISSUER:stix-feed-boot}
+  kafka:
+    topic: ${KAFKA_TOPIC:stix.indicators.v1}
+
+logging:
+  pattern:
+    level: "%5p [%X{traceId:-}]"
